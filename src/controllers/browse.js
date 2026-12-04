@@ -1,0 +1,47 @@
+const AppError = require("../utils/AppError");
+const browseService = require("../services/browse.service");
+const { listMoviesQuery, idParams } = require("../utils/browseValidation");
+
+
+function validationError(zodError){
+    const issue = zodError.issues[0];
+    const field = issue.path.join(".");
+
+    return new AppError(
+        400,
+        "VALIDATION_ERROR",
+        field ? `${field}: ${issue.message}` : issue.message
+    );
+}
+
+
+async function listMovies(req, res, next){
+    try{
+        const parsed = listMoviesQuery.safeParse(req.query);
+        if(!parsed.success) throw validationError(parsed.error);
+
+        const res = await browseService.listMovies(parsed.data);
+        res.status(200).json( { data: res });
+    }
+    catch(err){
+        next(err);
+    }
+}
+
+
+async function getMovie(req,res, next){
+    try{
+        const parsed = listMoviesQuery.safeParse(req.query);
+        if(!parsed.success) throw validationError(parsed.error);
+
+        const movie = await browseService.getMovie(parsed.data.id);
+
+        res.status(200).json( { data: movie });
+    }
+    catch(err){
+        next(err);
+    }
+}
+
+
+module.exports = { listMovies, getMovie };
