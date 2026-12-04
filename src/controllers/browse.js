@@ -20,8 +20,8 @@ async function listMovies(req, res, next){
         const parsed = listMoviesQuery.safeParse(req.query);
         if(!parsed.success) throw validationError(parsed.error);
 
-        const res = await browseService.listMovies(parsed.data);
-        res.status(200).json( { data: res });
+        const result = await browseService.listMovies(parsed.data);
+        res.status(200).json( { data: result });
     }
     catch(err){
         next(err);

@@ -78,7 +78,7 @@ async function findMovies(filters, limit, offset){
 
         const { rows } = await pool.query(
             `SELECT ${MOVIE_COLUMNS}, ${CITIES_COLUMN}
-            FROM movie as m
+            FROM movies as m
             ${where}
             ORDER BY m.release_date DESC NULLS LAST, m.id DESC
             LIMIT $${limitIndex} OFFSET $${offsetIndex}`,
