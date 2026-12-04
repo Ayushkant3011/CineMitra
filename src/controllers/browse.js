@@ -31,7 +31,7 @@ async function listMovies(req, res, next){
 
 async function getMovie(req,res, next){
     try{
-        const parsed = listMoviesQuery.safeParse(req.query);
+        const parsed = idParams.safeParse(req.params);
         if(!parsed.success) throw validationError(parsed.error);
 
         const movie = await browseService.getMovie(parsed.data.id);

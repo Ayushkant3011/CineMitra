@@ -27,7 +27,7 @@ async function getMovie(id){
     try{
         const movie = await movieBrowseRepo.findMovieById(id);
 
-        if(!movie) throw new AppError(404, "MOVIE_NOT_FOUND", "movie not found");
+        if(!movie) throw new AppError(404, "MOVIE_NOT_FOUND", "Movie not found");
 
         return movie;
     }   
