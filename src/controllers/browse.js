@@ -1,6 +1,6 @@
 const AppError = require("../utils/AppError");
 const browseService = require("../services/browse.service");
-const { listMoviesQuery, idParams } = require("../utils/browseValidation");
+const { listMoviesQuery, idParams, movieShowsQuery } = require("../utils/browseValidation");
 
 
 function validationError(zodError){

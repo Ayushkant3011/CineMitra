@@ -16,4 +16,19 @@ const idParams = z.object({
   id: z.string().regex(/^\d{1,18}$/, "id must be a positive number"),
 });
 
-module.exports = { listMoviesQuery, idParams };
+// "2026-02-31" matches the pattern but is not a real day
+function isRealDate(value) {
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+const movieShowsQuery = z.object({
+  city: optionalText,
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "date must be in YYYY-MM-DD format")
+    .refine(isRealDate, "date must be a real calendar date")
+    .optional(),
+});
+
+module.exports = { listMoviesQuery, idParams, movieShowsQuery };
