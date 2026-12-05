@@ -44,4 +44,21 @@ async function getMovie(req,res, next){
 }
 
 
-module.exports = { listMovies, getMovie };
+async function getMovieShows(req, res, next){
+    try{
+        const params = idParams.safeParse(req.params);
+        if(!params.success) throw validationError(params.error);
+
+        const query = movieShowsQuery.safeParse(req.query);
+        if(!query.success) throw validationError(query.error);
+
+        const result = await browseService.getMovieShows(params.data.id, query.data);
+
+        res.status(200).json( { data: result });
+    }
+    catch(err){
+        next(err);
+    }
+}
+
+module.exports = { listMovies, getMovie, getMovieShows };
